@@ -27,6 +27,7 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
 pass 
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
-    print("Mượn TB01 (lần 1):", muon_thiet_bi("TB01", "SV01", 3))      # True
-    print("Mượn TB01 (đang mượn):", muon_thiet_bi("TB01", "SV02", 2))  # False
-    print("Mượn TB99 (không có):", muon_thiet_bi("TB99", "SV01", 2))   # False
+    print("Mượn TB01 (lần 1):", muon_thiet_bi("TB01", "SV01", 3))
+    print("Mượn TB02:", muon_thiet_bi("TB02", "SV02", 5))
+    so_luong = xem_dang_muon()
+    print("Tổng số thiết bị đang mượn:", so_luong)  # 2
