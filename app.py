@@ -13,8 +13,16 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
                 return True
             return False
     return False
-def xem_dang_muon(): 
-pass 
+def xem_dang_muon():
+    dem = 0
+    for tb in thiet_bi:
+        if tb["nguoi_muon"] is not None:
+            print(
+                f"- {tb['ma']} | {tb['ten']} | "
+                f"Người mượn: {tb['nguoi_muon']} | Số ngày: {tb['so_ngay']}"
+            )
+            dem += 1
+    return dem 
 def tra_thiet_bi(ma_tb, so_ngay_giu): 
 pass 
 if __name__ == "__main__":
