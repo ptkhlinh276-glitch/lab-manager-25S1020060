@@ -23,8 +23,17 @@ def xem_dang_muon():
             )
             dem += 1
     return dem 
-def tra_thiet_bi(ma_tb, so_ngay_giu): 
-pass 
+def tra_thiet_bi(ma_tb, so_ngay_giu):
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is None:
+                return -1
+            qua_han = so_ngay_giu - tb["so_ngay"]
+            tien_phat = qua_han * MUC_PHAT if qua_han > 0 else 0
+            tb["nguoi_muon"] = None
+            tb["so_ngay"] = 0
+            return tien_phat
+    return -1 
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
     print("Mượn TB01 (lần 1):", muon_thiet_bi("TB01", "SV01", 3))
